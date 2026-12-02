@@ -975,6 +975,23 @@ class DataVisualizer:
         else:
             util_series = pd.Series([None] * len(project_data), index=project_data.index)
 
+        def _pareto_red_indices(deviation_series, threshold=0.8):
+            """Индексы строк, дающих threshold от суммы отрицательных отклонений."""
+            s = pd.to_numeric(deviation_series, errors='coerce')
+            neg = s[s < 0].abs()
+            if neg.empty:
+                return set()
+            total = neg.sum()
+            if total <= 0:
+                return set()
+            neg_sorted = neg.sort_values(ascending=False)
+            cumsum = neg_sorted.cumsum()
+            cutoff = total * threshold
+            selected = cumsum[cumsum <= cutoff].index
+            if len(selected) < len(cumsum):
+                selected = selected.union([cumsum.index[len(selected)]])
+            return set(selected)
+
         def _color_forecast(vp_value, util_value):
             try:
                 if pd.isna(util_value) or pd.isna(vp_value):
@@ -1007,6 +1024,22 @@ class DataVisualizer:
             styler = styler.apply(
                 lambda _: colors,
                 subset=['Прогноз ВП, %'],
+                axis=0
+            )
+
+        
+        # ============================================
+        # СВЕТОФОР ПАРЕТО ПО «Отклонение на дату, шт.»
+        # ============================================
+        if 'Отклонение на дату, шт.' in styled_df.columns:
+            pareto_idx = _pareto_red_indices(styled_df['Отклонение на дату, шт.'])
+            pareto_colors = [
+                'color: #FF0000' if idx in pareto_idx else ''
+                for idx in styled_df.index
+            ]
+            styler = styler.apply(
+                lambda _: pareto_colors,
+                subset=['Отклонение на дату, шт.'],
                 axis=0
             )
 

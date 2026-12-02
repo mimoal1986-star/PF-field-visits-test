@@ -899,12 +899,27 @@ class DataVisualizer:
         ]
         
         # Добавляем всегда показываемые колонки, если они есть в данных
-        for col in always_show:
-            if col in project_data.columns:
-                display_cols.append(col)
-        
-        existing_display = [c for c in display_cols if c in project_data.columns]
-        st.dataframe(project_data[existing_display], use_container_width=True, hide_index=True)
+        # Колонки-группы: только то, что выбрано чек-боксами «Детализация»
+        group_cols_ordered = [c for c in display_cols if c in project_data.columns]
+
+        # Краткий отчёт: 8 метрик в заданном порядке
+        brief_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата финиша',
+            'Факт ВП, %',
+            'Отклонение от плана на сегодня, шт.',
+            'Прогноз ВП, %',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+        ]
+
+        final_cols = group_cols_ordered + [
+            c for c in brief_metrics
+            if c in project_data.columns and c not in group_cols_ordered
+        ]
+
+        st.dataframe(project_data[final_cols], use_container_width=True, hide_index=True)
 
 
         # Удаляем лишние колонки перед выгрузкой
@@ -1610,17 +1625,31 @@ class DataVisualizer:
             'Факт проекта_не_поручено, шт.' 
         ]
         
-        for col in always_show:
-            if col in region_data.columns:
-                display_cols.append(col)
-        
-        existing_display = [c for c in display_cols if c in region_data.columns]
-        
+        # Колонки-группы: только то, что выбрано чек-боксами «Детализация»
+        group_cols_ordered = [c for c in display_cols if c in region_data.columns]
+
         # Преобразуем коды регионов в названия
         if 'Регион' in region_data.columns:
             region_data['Регион'] = region_data['Регион'].apply(self._get_long_region)
-        
-        st.dataframe(region_data[existing_display], use_container_width=True, hide_index=True)
+
+        # Краткий отчёт: 8 метрик в заданном порядке
+        brief_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата финиша',
+            'Факт ВП, %',
+            'Отклонение от плана на сегодня, шт.',
+            'Прогноз ВП, %',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+        ]
+
+        final_cols = group_cols_ordered + [
+            c for c in brief_metrics
+            if c in region_data.columns and c not in group_cols_ordered
+        ]
+
+        st.dataframe(region_data[final_cols], use_container_width=True, hide_index=True)
         
         # Удаляем лишние колонки перед выгрузкой
         cols_to_drop = ['Оплата_поручено']
@@ -2255,13 +2284,27 @@ class DataVisualizer:
             'Факт проекта_не_поручено, шт.' 
         ]
         
-        for col in always_show:
-            if col in dsm_data.columns:
-                display_cols.append(col)
-        
-        existing_display = [c for c in display_cols if c in dsm_data.columns]
-        
-        st.dataframe(dsm_data[existing_display], use_container_width=True, hide_index=True)
+        # Колонки-группы: только то, что выбрано чек-боксами «Детализация»
+        group_cols_ordered = [c for c in display_cols if c in dsm_data.columns]
+
+        # Краткий отчёт: 8 метрик в заданном порядке
+        brief_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата финиша',
+            'Факт ВП, %',
+            'Отклонение от плана на сегодня, шт.',
+            'Прогноз ВП, %',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+        ]
+
+        final_cols = group_cols_ordered + [
+            c for c in brief_metrics
+            if c in dsm_data.columns and c not in group_cols_ordered
+        ]
+
+        st.dataframe(dsm_data[final_cols], use_container_width=True, hide_index=True)
 
         # Удаляем лишние колонки перед выгрузкой
         cols_to_drop = ['Оплата_поручено']

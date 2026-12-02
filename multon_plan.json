@@ -1,335 +1,347 @@
 {
-  "last_updated": "2026-08-07T09:41:33.937324",
+  "last_updated": "2026-11-09T06:55:33.023533",
   "data": [
     {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "PR",
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "VG",
       "rs": "Яцевич Максим",
-      "plan": 94.0
+      "plan": 8.0
     },
     {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "PR",
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "VG",
       "rs": "Яцевич Максим",
       "plan": 7.0
     },
     {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "PR",
-      "rs": "Яцевич Максим",
-      "plan": 22.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
+      "project_code": "RU00.381.02.0538SVZ26",
       "region": "VG",
       "rs": "Яцевич Максим",
-      "plan": 133.0
+      "plan": 150.0
     },
     {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "VG",
-      "rs": "Яцевич Максим",
-      "plan": 3.0
-    },
-    {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "VG",
-      "rs": "Яцевич Максим",
-      "plan": 4.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
+      "project_code": "RU00.381.02.0339SVZ26",
       "region": "VR",
-      "rs": "Воронин Евгений",
-      "plan": 153.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "VR",
-      "rs": "Воронин Евгений",
-      "plan": 4.0
-    },
-    {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "VR",
-      "rs": "Воронин Евгений",
-      "plan": 6.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "SV",
       "rs": "Яцевич Максим",
-      "plan": 251.0
+      "plan": 2.0
     },
     {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "SV",
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "VR",
       "rs": "Яцевич Максим",
-      "plan": 21.0
+      "plan": 10.0
     },
     {
-      "project_code": "RU00.381.02.02SVZ25",
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "VR",
+      "rs": "Яцевич Максим",
+      "plan": 190.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
       "region": "SV",
       "rs": "Яцевич Максим",
       "plan": 14.0
     },
     {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "IR",
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "SV",
       "rs": "Яцевич Максим",
-      "plan": 103.0
+      "plan": 29.0
     },
     {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "IR",
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "SV",
       "rs": "Яцевич Максим",
-      "plan": 6.0
+      "plan": 340.0
     },
     {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "IR",
-      "rs": "Яцевич Максим",
-      "plan": 7.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
+      "project_code": "RU00.381.02.0339SVZ26",
       "region": "TT",
-      "rs": "Воронин Евгений",
-      "plan": 139.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "TT",
-      "rs": "Воронин Евгений",
-      "plan": 1.0
-    },
-    {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "TT",
-      "rs": "Воронин Евгений",
-      "plan": 5.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "KD",
-      "rs": "Воронин Евгений",
-      "plan": 224.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "KD",
-      "rs": "Воронин Евгений",
+      "rs": "Бережнева Анна",
       "plan": 4.0
     },
     {
-      "project_code": "RU00.381.02.02SVZ25",
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "TT",
+      "rs": "Бережнева Анна",
+      "plan": 10.0
+    },
+    {
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "TT",
+      "rs": "Бережнева Анна",
+      "plan": 186.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
       "region": "KD",
-      "rs": "Воронин Евгений",
-      "plan": 6.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "KY",
-      "rs": "Воронин Евгений",
-      "plan": 81.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "KY",
-      "rs": "Воронин Евгений",
-      "plan": 6.0
-    },
-    {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "KY",
-      "rs": "Воронин Евгений",
-      "plan": 8.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "MC",
       "rs": "Яцевич Максим",
-      "plan": 885.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "MC",
-      "rs": "Яцевич Максим",
-      "plan": 20.0
-    },
-    {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "MC",
-      "rs": "Яцевич Максим",
-      "plan": 130.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "NZ",
-      "rs": "Воронин Евгений",
-      "plan": 115.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "NZ",
-      "rs": "Воронин Евгений",
-      "plan": 1.0
-    },
-    {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "NZ",
-      "rs": "Воронин Евгений",
-      "plan": 6.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "NS",
-      "rs": "Воронин Евгений",
-      "plan": 248.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "NS",
-      "rs": "Воронин Евгений",
-      "plan": 2.0
-    },
-    {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "NS",
-      "rs": "Воронин Евгений",
-      "plan": 11.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "OM",
-      "rs": "Яцевич Максим",
-      "plan": 162.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "OM",
-      "rs": "Яцевич Максим",
-      "plan": 2.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "PE",
-      "rs": "Воронин Евгений",
-      "plan": 175.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "PE",
-      "rs": "Воронин Евгений",
-      "plan": 6.0
-    },
-    {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "PE",
-      "rs": "Воронин Евгений",
-      "plan": 4.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "RO",
-      "rs": "Яцевич Максим",
-      "plan": 125.0
-    },
-    {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "RO",
-      "rs": "Яцевич Максим",
-      "plan": 3.0
-    },
-    {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "SA",
-      "rs": "Воронин Евгений",
-      "plan": 141.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "SA",
-      "rs": "Воронин Евгений",
-      "plan": 3.0
-    },
-    {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "SA",
-      "rs": "Воронин Евгений",
       "plan": 9.0
     },
     {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "LN",
-      "rs": "Яцевич Максим",
-      "plan": 450.0
-    },
-    {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "LN",
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "KD",
       "rs": "Яцевич Максим",
       "plan": 10.0
     },
     {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "LN",
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "KD",
       "rs": "Яцевич Максим",
-      "plan": 45.0
+      "plan": 300.0
     },
     {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "BK",
-      "rs": "Воронин Евгений",
-      "plan": 194.0
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "KY",
+      "rs": "Бережнева Анна",
+      "plan": 11.0
     },
     {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "BK",
-      "rs": "Воронин Евгений",
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "KY",
+      "rs": "Бережнева Анна",
+      "plan": 11.0
+    },
+    {
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "KY",
+      "rs": "Бережнева Анна",
+      "plan": 130.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "MC",
+      "rs": "Яцевич Максим",
+      "plan": 17.0
+    },
+    {
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "MC",
+      "rs": "Яцевич Максим",
+      "plan": 211.0
+    },
+    {
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "MC",
+      "rs": "Яцевич Максим",
+      "plan": 1114.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "NZ",
+      "rs": "Бережнева Анна",
+      "plan": 4.0
+    },
+    {
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "NZ",
+      "rs": "Бережнева Анна",
+      "plan": 18.0
+    },
+    {
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "NZ",
+      "rs": "Бережнева Анна",
+      "plan": 160.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "NS",
+      "rs": "Бережнева Анна",
+      "plan": 6.0
+    },
+    {
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "NS",
+      "rs": "Бережнева Анна",
+      "plan": 21.0
+    },
+    {
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "NS",
+      "rs": "Бережнева Анна",
+      "plan": 310.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "OM",
+      "rs": "Бережнева Анна",
+      "plan": 1.0
+    },
+    {
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "OM",
+      "rs": "Бережнева Анна",
+      "plan": 5.0
+    },
+    {
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "OM",
+      "rs": "Бережнева Анна",
+      "plan": 220.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "PE",
+      "rs": "Бережнева Анна",
       "plan": 3.0
     },
     {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "BK",
-      "rs": "Воронин Евгений",
-      "plan": 3.0
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "PE",
+      "rs": "Бережнева Анна",
+      "plan": 10.0
     },
     {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "KH",
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "PE",
+      "rs": "Бережнева Анна",
+      "plan": 130.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "RO",
       "rs": "Яцевич Максим",
-      "plan": 267.0
+      "plan": 6.0
     },
     {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "KH",
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "RO",
       "rs": "Яцевич Максим",
       "plan": 7.0
     },
     {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "KH",
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "RO",
       "rs": "Яцевич Максим",
-      "plan": 13.0
+      "plan": 170.0
     },
     {
-      "project_code": "RU00.381.02.03SVZ25",
-      "region": "CL",
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "SA",
       "rs": "Яцевич Максим",
-      "plan": 175.0
+      "plan": 4.0
     },
     {
-      "project_code": "RU00.381.02.01SVZ25",
-      "region": "CL",
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "SA",
+      "rs": "Яцевич Максим",
+      "plan": 2.0
+    },
+    {
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "SA",
+      "rs": "Яцевич Максим",
+      "plan": 185.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "LN",
+      "rs": "Яцевич Максим",
+      "plan": 20.0
+    },
+    {
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "LN",
+      "rs": "Яцевич Максим",
+      "plan": 74.0
+    },
+    {
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "LN",
+      "rs": "Яцевич Максим",
+      "plan": 603.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "BK",
       "rs": "Яцевич Максим",
       "plan": 3.0
     },
     {
-      "project_code": "RU00.381.02.02SVZ25",
-      "region": "CL",
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "BK",
       "rs": "Яцевич Максим",
-      "plan": 6.0
+      "plan": 5.0
+    },
+    {
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "BK",
+      "rs": "Яцевич Максим",
+      "plan": 230.0
+    },
+    {
+      "project_code": "RU00.381.02.0339SVZ26",
+      "region": "CL",
+      "rs": "Бережнева Анна",
+      "plan": 8.0
+    },
+    {
+      "project_code": "RU00.381.02.1026SVZ26",
+      "region": "CL",
+      "rs": "Бережнева Анна",
+      "plan": 10.0
+    },
+    {
+      "project_code": "RU00.381.02.0538SVZ26",
+      "region": "CL",
+      "rs": "Бережнева Анна",
+      "plan": 183.0
+    },
+    {
+      "project_code": "RU00.381.02.1357SVZ26",
+      "region": "PR",
+      "rs": "Бережнева Анна",
+      "plan": 7.0
+    },
+    {
+      "project_code": "RU00.381.02.1358SVZ26",
+      "region": "PR",
+      "rs": "Бережнева Анна",
+      "plan": 20.0
+    },
+    {
+      "project_code": "RU00.381.02.1359SVZ26",
+      "region": "PR",
+      "rs": "Бережнева Анна",
+      "plan": 168.0
+    },
+    {
+      "project_code": "RU00.381.02.1357SVZ26",
+      "region": "KH",
+      "rs": "Бережнева Анна",
+      "plan": 8.0
+    },
+    {
+      "project_code": "RU00.381.02.1358SVZ26",
+      "region": "KH",
+      "rs": "Бережнева Анна",
+      "plan": 10.0
+    },
+    {
+      "project_code": "RU00.381.02.1359SVZ26",
+      "region": "KH",
+      "rs": "Бережнева Анна",
+      "plan": 183.0
+    },
+    {
+      "project_code": "RU00.381.02.1357SVZ26",
+      "region": "IR",
+      "rs": "Бережнева Анна",
+      "plan": 7.0
+    },
+    {
+      "project_code": "RU00.381.02.1358SVZ26",
+      "region": "IR",
+      "rs": "Бережнева Анна",
+      "plan": 8.0
+    },
+    {
+      "project_code": "RU00.381.02.1359SVZ26",
+      "region": "IR",
+      "rs": "Бережнева Анна",
+      "plan": 128.0
     }
   ]
 }

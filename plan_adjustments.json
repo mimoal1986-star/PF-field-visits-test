@@ -183,7 +183,31 @@
       "adjustment_value": -244,
       "created_at": "2026-06-19T08:45:48.284760",
       "created_by": "unknown_user"
+    },
+    {
+      "project_name": "Beeline_Фотомониторинг",
+      "wave_name": "июнь",
+      "project_code": "RU00.109.02.01SVZ24",
+      "adjustment_value": 2357,
+      "created_at": "2026-07-02T09:29:07.084159",
+      "created_by": "unknown_user"
+    },
+    {
+      "project_name": "Beeline_Фотомониторинг",
+      "wave_name": "июнь",
+      "project_code": "RU00.109.02.01SVZ24",
+      "adjustment_value": -2357,
+      "created_at": "2026-07-02T09:29:41.502373",
+      "created_by": "unknown_user"
+    },
+    {
+      "project_name": "Beeline_Фотомониторинг",
+      "wave_name": "июнь",
+      "project_code": "RU00.109.02.01SVZ24",
+      "adjustment_value": 2357,
+      "created_at": "2026-07-02T09:30:14.793159",
+      "created_by": "unknown_user"
     }
   ],
-  "last_updated": "2026-06-19T08:45:48.481109"
+  "last_updated": "2026-07-02T09:30:15.115797"
 }

@@ -1034,6 +1034,113 @@ class DataVisualizer:
             key="download_brief_planfact" 
         )
 
+        # ============================================
+        # СВОДНЫЕ ТАБЛИЦЫ DSM / ASM (внизу вкладки ПФ проекты)
+        # Строятся по display_data (с учётом фильтров вкладки)
+        # ============================================
+        st.markdown("---")
+        st.subheader("📊 Сводка по DSM и ASM")
+
+        summary_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Факт ВП, %',
+            'Отклонение от плана на сегодня, шт.',
+            'Прогноз ВП, %',
+        ]
+
+        def build_summary(df, group_col, label):
+            """Строит сводную таблицу по group_col с 5 метриками."""
+            if df is None or df.empty or group_col not in df.columns:
+                return pd.DataFrame(columns=[label] + summary_metrics)
+
+            df_local = df.copy()
+            # Пустые DSM/ASM → '(не указано)'
+            df_local[group_col] = df_local[group_col].fillna('(не указано)')
+
+            agg_dict = {}
+            if 'План проекта, шт.' in df_local.columns:
+                agg_dict['План проекта, шт.'] = 'sum'
+            if 'Факт проекта, шт.' in df_local.columns:
+                agg_dict['Факт проекта, шт.'] = 'sum'
+            if 'План на дату, шт.' in df_local.columns:
+                agg_dict['План на дату, шт.'] = 'sum'
+            if 'Прогноз, шт.' in df_local.columns:
+                agg_dict['Прогноз, шт.'] = 'sum'
+
+            if not agg_dict:
+                return pd.DataFrame(columns=[label] + summary_metrics)
+
+            grouped = df_local.groupby(group_col).agg(agg_dict).reset_index()
+
+            grouped['Факт ВП, %'] = 0.0
+            if 'Факт проекта, шт.' in grouped.columns and 'План проекта, шт.' in grouped.columns:
+                mask = grouped['План проекта, шт.'] > 0
+                grouped.loc[mask, 'Факт ВП, %'] = (
+                    grouped.loc[mask, 'Факт проекта, шт.'] /
+                    grouped.loc[mask, 'План проекта, шт.'] * 100
+                ).round(1)
+
+            grouped['Отклонение от плана на сегодня, шт.'] = 0.0
+            if 'Факт проекта, шт.' in grouped.columns and 'План на дату, шт.' in grouped.columns:
+                grouped['Отклонение от плана на сегодня, шт.'] = (
+                    grouped['Факт проекта, шт.'] - grouped['План на дату, шт.']
+                ).round(1)
+
+            grouped['Прогноз ВП, %'] = 0.0
+            if 'Прогноз, шт.' in grouped.columns and 'План проекта, шт.' in grouped.columns:
+                mask = grouped['План проекта, шт.'] > 0
+                grouped.loc[mask, 'Прогноз ВП, %'] = (
+                    grouped.loc[mask, 'Прогноз, шт.'] /
+                    grouped.loc[mask, 'План проекта, шт.'] * 100
+                ).round(1)
+
+            grouped = grouped.rename(columns={group_col: label})
+            grouped = grouped.sort_values(label).reset_index(drop=True)
+
+            result_cols = [label] + [c for c in summary_metrics if c in grouped.columns]
+            return grouped[result_cols]
+
+        col_dsm, col_asm = st.columns(2)
+
+        with col_dsm:
+            st.markdown("**DSM**")
+            dsm_summary = build_summary(display_data, 'DSM', 'DSM')
+            if not dsm_summary.empty:
+                st.dataframe(
+                    dsm_summary,
+                    use_container_width=True,
+                    hide_index=True,
+                    column_config={
+                        'План проекта, шт.': st.column_config.NumberColumn('План проекта, шт.', format="%.0f"),
+                        'Факт проекта, шт.': st.column_config.NumberColumn('Факт проекта, шт.', format="%.0f"),
+                        'Факт ВП, %': st.column_config.NumberColumn('Факт ВП, %', format="%.1f%%"),
+                        'Отклонение от плана на сегодня, шт.': st.column_config.NumberColumn('Отклонение от плана на сегодня, шт.', format="%.0f"),
+                        'Прогноз ВП, %': st.column_config.NumberColumn('Прогноз ВП, %', format="%.1f%%"),
+                    }
+                )
+            else:
+                st.info("Нет данных по DSM")
+
+        with col_asm:
+            st.markdown("**ASM**")
+            asm_summary = build_summary(display_data, 'ASM', 'ASM')
+            if not asm_summary.empty:
+                st.dataframe(
+                    asm_summary,
+                    use_container_width=True,
+                    hide_index=True,
+                    column_config={
+                        'План проекта, шт.': st.column_config.NumberColumn('План проекта, шт.', format="%.0f"),
+                        'Факт проекта, шт.': st.column_config.NumberColumn('Факт проекта, шт.', format="%.0f"),
+                        'Факт ВП, %': st.column_config.NumberColumn('Факт ВП, %', format="%.1f%%"),
+                        'Отклонение от плана на сегодня, шт.': st.column_config.NumberColumn('Отклонение от плана на сегодня, шт.', format="%.0f"),
+                        'Прогноз ВП, %': st.column_config.NumberColumn('Прогноз ВП, %', format="%.1f%%"),
+                    }
+                )
+            else:
+                st.info("Нет данных по ASM")
+
     def create_region_summary(self, df):
         """
         Агрегация данных по регионам

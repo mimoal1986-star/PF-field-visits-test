@@ -992,7 +992,7 @@ class DataVisualizer:
             if 75 <= util < 100:
                 return 'color: #B33A1A' if vp < 97 else ''
             if util >= 100:
-                return 'color: #2E7D32' if vp >= 100 else 'color: #C62828'
+                return 'color: #2E7D32' if vp >= 100 else 'color: #FF0000'
             return ''
 
         styler = styled_df.style

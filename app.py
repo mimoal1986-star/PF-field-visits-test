@@ -798,6 +798,7 @@ def process_all_data(settings_manager=None, force_recalc=False):
                 
                 st.session_state.debug_times.append(f"[DEBUG] Факт: {time.time() - start:.2f} сек")
                 start = time.time()
+
                 
                 final_result = visit_calculator._calculate_metrics(
                     fact_result, params, plan_result

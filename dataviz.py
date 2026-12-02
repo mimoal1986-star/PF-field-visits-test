@@ -990,7 +990,7 @@ class DataVisualizer:
             if 50 <= util < 75:
                 return 'color: #E8630A' if vp < 75 else ''
             if 75 <= util < 100:
-                return 'color: #A0522D' if vp < 97 else ''
+                return 'color: #B33A1A' if vp < 97 else ''
             if util >= 100:
                 return 'color: #2E7D32' if vp >= 100 else 'color: #C62828'
             return ''

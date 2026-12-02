@@ -904,7 +904,7 @@ class DataVisualizer:
         # Колонки-группы: только то, что выбрано чек-боксами «Детализация»
         group_cols_ordered = [c for c in display_cols if c in project_data.columns]
 
-        # Краткий отчёт: 8 метрик в заданном порядке
+        # Краткий отчёт: 8 метрик
         brief_metrics = [
             'План проекта, шт.',
             'Факт проекта, шт.',
@@ -916,12 +916,58 @@ class DataVisualizer:
             'Оплата факт средн., руб.',
         ]
 
+        # Расширенный отчёт: 22 метрики
+        extended_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата старта',
+            'Дата финиша',
+            'Длительность',
+            'Дней до конца проекта',
+            'План на дату, шт.',
+            'Отклонение от плана на сегодня, шт.',
+            'Ср. план на день для 100% плана',
+            '△План/Факт проекта, шт',
+            'Факт ВП, %',
+            'Прогноз ВП, %',
+            'Прогноз, шт.',
+            'Факт проекта_поручено, шт.',
+            'Факт проекта_не_поручено, шт.',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+            'Оплата поручено средн., руб.',
+            'Кол-во RS',
+            'Кол-во анкет на 1 RS, шт.',
+            'Кол-во ТП',
+            'Кол-во анкет на 1 ТП, шт.',
+        ]
+
+        # Заглушки для колонок, которых нет в данных (пишутся в project_data → попадут в Excel)
+        if 'Кол-во RS' not in project_data.columns:
+            project_data['Кол-во RS'] = ''
+        if 'Кол-во анкет на 1 RS, шт.' not in project_data.columns:
+            project_data['Кол-во анкет на 1 RS, шт.'] = ''
+        if 'Кол-во ТП' not in project_data.columns:
+            project_data['Кол-во ТП'] = '—'
+        if 'Кол-во анкет на 1 ТП, шт.' not in project_data.columns:
+            project_data['Кол-во анкет на 1 ТП, шт.'] = '—'
+
+        metric_cols = extended_metrics if extended_report else brief_metrics
+
         final_cols = group_cols_ordered + [
-            c for c in brief_metrics
+            c for c in metric_cols
             if c in project_data.columns and c not in group_cols_ordered
         ]
 
-        st.dataframe(project_data[final_cols], use_container_width=True, hide_index=True)
+        st.dataframe(
+            project_data[final_cols],
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                'Дата старта': st.column_config.DateColumn('Дата старта', format='YYYY-MM-DD'),
+                'Дата финиша': st.column_config.DateColumn('Дата финиша', format='YYYY-MM-DD'),
+            }
+        )
 
 
         # Удаляем лишние колонки перед выгрузкой
@@ -1636,7 +1682,7 @@ class DataVisualizer:
         if 'Регион' in region_data.columns:
             region_data['Регион'] = region_data['Регион'].apply(self._get_long_region)
 
-        # Краткий отчёт: 8 метрик в заданном порядке
+        # Краткий отчёт: 8 метрик
         brief_metrics = [
             'План проекта, шт.',
             'Факт проекта, шт.',
@@ -1648,12 +1694,58 @@ class DataVisualizer:
             'Оплата факт средн., руб.',
         ]
 
+        # Расширенный отчёт: 22 метрики
+        extended_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата старта',
+            'Дата финиша',
+            'Длительность',
+            'Дней до конца проекта',
+            'План на дату, шт.',
+            'Отклонение от плана на сегодня, шт.',
+            'Ср. план на день для 100% плана',
+            '△План/Факт проекта, шт',
+            'Факт ВП, %',
+            'Прогноз ВП, %',
+            'Прогноз, шт.',
+            'Факт проекта_поручено, шт.',
+            'Факт проекта_не_поручено, шт.',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+            'Оплата поручено средн., руб.',
+            'Кол-во RS',
+            'Кол-во анкет на 1 RS, шт.',
+            'Кол-во ТП',
+            'Кол-во анкет на 1 ТП, шт.',
+        ]
+
+        # Заглушки (пишутся в region_data → попадут в Excel)
+        if 'Кол-во RS' not in region_data.columns:
+            region_data['Кол-во RS'] = ''
+        if 'Кол-во анкет на 1 RS, шт.' not in region_data.columns:
+            region_data['Кол-во анкет на 1 RS, шт.'] = ''
+        if 'Кол-во ТП' not in region_data.columns:
+            region_data['Кол-во ТП'] = '—'
+        if 'Кол-во анкет на 1 ТП, шт.' not in region_data.columns:
+            region_data['Кол-во анкет на 1 ТП, шт.'] = '—'
+
+        metric_cols = extended_metrics if extended_report else brief_metrics
+
         final_cols = group_cols_ordered + [
-            c for c in brief_metrics
+            c for c in metric_cols
             if c in region_data.columns and c not in group_cols_ordered
         ]
 
-        st.dataframe(region_data[final_cols], use_container_width=True, hide_index=True)
+        st.dataframe(
+            region_data[final_cols],
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                'Дата старта': st.column_config.DateColumn('Дата старта', format='YYYY-MM-DD'),
+                'Дата финиша': st.column_config.DateColumn('Дата финиша', format='YYYY-MM-DD'),
+            }
+        )
         
         # Удаляем лишние колонки перед выгрузкой
         cols_to_drop = ['Оплата_поручено']
@@ -2293,7 +2385,7 @@ class DataVisualizer:
         # Колонки-группы: только то, что выбрано чек-боксами «Детализация»
         group_cols_ordered = [c for c in display_cols if c in dsm_data.columns]
 
-        # Краткий отчёт: 8 метрик в заданном порядке
+        # Краткий отчёт: 8 метрик
         brief_metrics = [
             'План проекта, шт.',
             'Факт проекта, шт.',
@@ -2305,12 +2397,58 @@ class DataVisualizer:
             'Оплата факт средн., руб.',
         ]
 
+        # Расширенный отчёт: 22 метрики
+        extended_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата старта',
+            'Дата финиша',
+            'Длительность',
+            'Дней до конца проекта',
+            'План на дату, шт.',
+            'Отклонение от плана на сегодня, шт.',
+            'Ср. план на день для 100% плана',
+            '△План/Факт проекта, шт',
+            'Факт ВП, %',
+            'Прогноз ВП, %',
+            'Прогноз, шт.',
+            'Факт проекта_поручено, шт.',
+            'Факт проекта_не_поручено, шт.',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+            'Оплата поручено средн., руб.',
+            'Кол-во RS',
+            'Кол-во анкет на 1 RS, шт.',
+            'Кол-во ТП',
+            'Кол-во анкет на 1 ТП, шт.',
+        ]
+
+        # Заглушки (пишутся в dsm_data → попадут в Excel)
+        if 'Кол-во RS' not in dsm_data.columns:
+            dsm_data['Кол-во RS'] = ''
+        if 'Кол-во анкет на 1 RS, шт.' not in dsm_data.columns:
+            dsm_data['Кол-во анкет на 1 RS, шт.'] = ''
+        if 'Кол-во ТП' not in dsm_data.columns:
+            dsm_data['Кол-во ТП'] = '—'
+        if 'Кол-во анкет на 1 ТП, шт.' not in dsm_data.columns:
+            dsm_data['Кол-во анкет на 1 ТП, шт.'] = '—'
+
+        metric_cols = extended_metrics if extended_report else brief_metrics
+
         final_cols = group_cols_ordered + [
-            c for c in brief_metrics
+            c for c in metric_cols
             if c in dsm_data.columns and c not in group_cols_ordered
         ]
 
-        st.dataframe(dsm_data[final_cols], use_container_width=True, hide_index=True)
+        st.dataframe(
+            dsm_data[final_cols],
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                'Дата старта': st.column_config.DateColumn('Дата старта', format='YYYY-MM-DD'),
+                'Дата финиша': st.column_config.DateColumn('Дата финиша', format='YYYY-MM-DD'),
+            }
+        )
 
         # Удаляем лишние колонки перед выгрузкой
         cols_to_drop = ['Оплата_поручено']

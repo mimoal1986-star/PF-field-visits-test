@@ -776,11 +776,13 @@ class DataVisualizer:
         # KPI
         st.markdown("### 📊 Ключевые показатели")
         
-        col_kpi1, col_kpi2, col_kpi3, col_checkbox1, col_checkbox2 = st.columns([1, 1, 1, 0.35, 0.35])
+        col_kpi1, col_kpi2, col_kpi3, col_checkbox1, col_checkbox2, col_checkbox3 = st.columns([1, 1, 1, 0.35, 0.35, 0.45])
         with col_checkbox1:
             include_prodata = st.checkbox("📊 Продата", key="planfact_include_prodata")
         with col_checkbox2:
             include_prodlenie = st.checkbox("🔄 Продление", key="planfact_include_prodlenie")
+        with col_checkbox3:
+            extended_report = st.checkbox("📋 Расширенный отчет", key="planfact_extended_report")
         
         prodata_df = st.session_state.cleaned_data.get('prodata_processed', None)
         
@@ -904,7 +906,65 @@ class DataVisualizer:
                 display_cols.append(col)
         
         existing_display = [c for c in display_cols if c in project_data.columns]
-        st.dataframe(project_data[existing_display], use_container_width=True, hide_index=True)
+
+        # ============================================
+        # ФОРМИРОВАНИЕ ТАБЛИЦЫ (краткий / расширенный)
+        # ============================================
+        brief_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата финиша',
+            'Факт ВП, %',
+            'Отклонение от плана на сегодня, шт.',
+            'Прогноз ВП, %',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+        ]
+
+        extended_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата старта',
+            'Дата финиша',
+            'Длительность',
+            'Дней до конца проекта',
+            'План на дату, шт.',
+            'Отклонение от плана на сегодня, шт.',
+            'Ср. план на день для 100% плана',
+            '△План/Факт проекта, шт',
+            'Факт ВП, %',
+            'Прогноз ВП, %',
+            'Прогноз, шт.',
+            'Факт проекта_поручено, шт.',
+            'Факт проекта_не_поручено, шт.',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+            'Оплата поручено средн., руб.',
+            'Кол-во RS',
+            'Кол-во анкет на 1 RS, шт.',
+            'Кол-во ТП',
+            'Кол-во анкет на 1 ТП, шт.',
+        ]
+
+        # Заглушки для колонок, которых нет в данных
+        if 'Кол-во RS' not in project_data.columns:
+            project_data['Кол-во RS'] = ''
+        if 'Кол-во анкет на 1 RS, шт.' not in project_data.columns:
+            project_data['Кол-во анкет на 1 RS, шт.'] = ''
+        if 'Кол-во ТП' not in project_data.columns:
+            project_data['Кол-во ТП'] = '—'
+        if 'Кол-во анкет на 1 ТП, шт.' not in project_data.columns:
+            project_data['Кол-во анкет на 1 ТП, шт.'] = '—'
+
+        if extended_report:
+            metric_cols = extended_metrics
+        else:
+            metric_cols = brief_metrics
+
+        final_cols = existing_display + [c for c in metric_cols if c not in existing_display and c in project_data.columns]
+
+        st.dataframe(project_data[final_cols], use_container_width=True, hide_index=True)
+        
 
 
         # Удаляем лишние колонки перед выгрузкой
@@ -1489,11 +1549,13 @@ class DataVisualizer:
         # KPI
         st.markdown("### 📊 Ключевые показатели")
         
-        col_kpi1, col_kpi2, col_kpi3, col_checkbox1, col_checkbox2 = st.columns([1, 1, 1, 0.35, 0.35])
+        col_kpi1, col_kpi2, col_kpi3, col_checkbox1, col_checkbox2, col_checkbox3 = st.columns([1, 1, 1, 0.35, 0.35, 0.45])
         with col_checkbox1:
             include_prodata = st.checkbox("📊 Продата", key="region_include_prodata")
         with col_checkbox2:
             include_prodlenie = st.checkbox("🔄 Продление", key="region_include_prodlenie")
+        with col_checkbox3:
+            extended_report = st.checkbox("📋 Расширенный отчет", key="region_extended_report")
         
         prodata_df = st.session_state.cleaned_data.get('prodata_processed', None)
         
@@ -1619,8 +1681,64 @@ class DataVisualizer:
         # Преобразуем коды регионов в названия
         if 'Регион' in region_data.columns:
             region_data['Регион'] = region_data['Регион'].apply(self._get_long_region)
-        
-        st.dataframe(region_data[existing_display], use_container_width=True, hide_index=True)
+
+        # ============================================
+        # ФОРМИРОВАНИЕ ТАБЛИЦЫ (краткий / расширенный)
+        # ============================================
+        brief_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата финиша',
+            'Факт ВП, %',
+            'Отклонение от плана на сегодня, шт.',
+            'Прогноз ВП, %',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+        ]
+
+        extended_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата старта',
+            'Дата финиша',
+            'Длительность',
+            'Дней до конца проекта',
+            'План на дату, шт.',
+            'Отклонение от плана на сегодня, шт.',
+            'Ср. план на день для 100% плана',
+            '△План/Факт проекта, шт',
+            'Факт ВП, %',
+            'Прогноз ВП, %',
+            'Прогноз, шт.',
+            'Факт проекта_поручено, шт.',
+            'Факт проекта_не_поручено, шт.',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+            'Оплата поручено средн., руб.',
+            'Кол-во RS',
+            'Кол-во анкет на 1 RS, шт.',
+            'Кол-во ТП',
+            'Кол-во анкет на 1 ТП, шт.',
+        ]
+
+        # Заглушки для колонок, которых нет в данных
+        if 'Кол-во RS' not in region_data.columns:
+            region_data['Кол-во RS'] = ''
+        if 'Кол-во анкет на 1 RS, шт.' not in region_data.columns:
+            region_data['Кол-во анкет на 1 RS, шт.'] = ''
+        if 'Кол-во ТП' not in region_data.columns:
+            region_data['Кол-во ТП'] = '—'
+        if 'Кол-во анкет на 1 ТП, шт.' not in region_data.columns:
+            region_data['Кол-во анкет на 1 ТП, шт.'] = '—'
+
+        if extended_report:
+            metric_cols = extended_metrics
+        else:
+            metric_cols = brief_metrics
+
+        final_cols = existing_display + [c for c in metric_cols if c not in existing_display and c in region_data.columns]
+
+        st.dataframe(region_data[final_cols], use_container_width=True, hide_index=True)
         
         # Удаляем лишние колонки перед выгрузкой
         cols_to_drop = ['Оплата_поручено']
@@ -2135,11 +2253,13 @@ class DataVisualizer:
         # KPI
         st.markdown("### 📊 Ключевые показатели")
         
-        col_kpi1, col_kpi2, col_kpi3, col_checkbox1, col_checkbox2 = st.columns([1, 1, 1, 0.35, 0.35])
+        col_kpi1, col_kpi2, col_kpi3, col_checkbox1, col_checkbox2, col_checkbox3 = st.columns([1, 1, 1, 0.35, 0.35, 0.45])
         with col_checkbox1:
             include_prodata = st.checkbox("📊 Продата", key="dsm_include_prodata")
         with col_checkbox2:
             include_prodlenie = st.checkbox("🔄 Продление", key="dsm_include_prodlenie")
+        with col_checkbox3:
+            extended_report = st.checkbox("📋 Расширенный отчет", key="dsm_extended_report")
         
         prodata_df = st.session_state.cleaned_data.get('prodata_processed', None)
         
@@ -2260,8 +2380,64 @@ class DataVisualizer:
                 display_cols.append(col)
         
         existing_display = [c for c in display_cols if c in dsm_data.columns]
-        
-        st.dataframe(dsm_data[existing_display], use_container_width=True, hide_index=True)
+
+        # ============================================
+        # ФОРМИРОВАНИЕ ТАБЛИЦЫ (краткий / расширенный)
+        # ============================================
+        brief_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата финиша',
+            'Факт ВП, %',
+            'Отклонение от плана на сегодня, шт.',
+            'Прогноз ВП, %',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+        ]
+
+        extended_metrics = [
+            'План проекта, шт.',
+            'Факт проекта, шт.',
+            'Дата старта',
+            'Дата финиша',
+            'Длительность',
+            'Дней до конца проекта',
+            'План на дату, шт.',
+            'Отклонение от плана на сегодня, шт.',
+            'Ср. план на день для 100% плана',
+            '△План/Факт проекта, шт',
+            'Факт ВП, %',
+            'Прогноз ВП, %',
+            'Прогноз, шт.',
+            'Факт проекта_поручено, шт.',
+            'Факт проекта_не_поручено, шт.',
+            'Оплата план средн., руб.',
+            'Оплата факт средн., руб.',
+            'Оплата поручено средн., руб.',
+            'Кол-во RS',
+            'Кол-во анкет на 1 RS, шт.',
+            'Кол-во ТП',
+            'Кол-во анкет на 1 ТП, шт.',
+        ]
+
+        # Заглушки для колонок, которых нет в данных
+        if 'Кол-во RS' not in dsm_data.columns:
+            dsm_data['Кол-во RS'] = ''
+        if 'Кол-во анкет на 1 RS, шт.' not in dsm_data.columns:
+            dsm_data['Кол-во анкет на 1 RS, шт.'] = ''
+        if 'Кол-во ТП' not in dsm_data.columns:
+            dsm_data['Кол-во ТП'] = '—'
+        if 'Кол-во анкет на 1 ТП, шт.' not in dsm_data.columns:
+            dsm_data['Кол-во анкет на 1 ТП, шт.'] = '—'
+
+        if extended_report:
+            metric_cols = extended_metrics
+        else:
+            metric_cols = brief_metrics
+
+        final_cols = existing_display + [c for c in metric_cols if c not in existing_display and c in dsm_data.columns]
+
+        st.dataframe(dsm_data[final_cols], use_container_width=True, hide_index=True)
 
         # Удаляем лишние колонки перед выгрузкой
         cols_to_drop = ['Оплата_поручено']

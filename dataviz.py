@@ -959,15 +959,75 @@ class DataVisualizer:
             if c in project_data.columns and c not in group_cols_ordered
         ]
 
-        st.dataframe(
-            project_data[final_cols],
-            use_container_width=True,
-            hide_index=True,
-            column_config={
-                'Дата старта': st.column_config.DateColumn('Дата старта', format='YYYY-MM-DD'),
-                'Дата финиша': st.column_config.DateColumn('Дата финиша', format='YYYY-MM-DD'),
-            }
-        )
+        # ============================================
+        # СВЕТОФОР ПО «Прогноз ВП, %» (краткий и расширенный)
+        # ============================================
+        styled_df = project_data[final_cols].copy()
+
+        # Даты → строка YYYY-MM-DD
+        for date_col in ['Дата старта', 'Дата финиша']:
+            if date_col in styled_df.columns:
+                styled_df[date_col] = pd.to_datetime(styled_df[date_col], errors='coerce').dt.strftime('%Y-%m-%d')
+
+        # Источник для утилизации (в таблицу не выводим)
+        if 'Утилизация тайминга, %' in project_data.columns:
+            util_series = project_data['Утилизация тайминга, %']
+        else:
+            util_series = pd.Series([None] * len(project_data), index=project_data.index)
+
+        def _color_forecast(vp_value, util_value):
+            try:
+                if pd.isna(util_value) or pd.isna(vp_value):
+                    return ''
+                util = float(util_value)
+                vp = float(vp_value)
+            except (TypeError, ValueError):
+                return ''
+            if util < 25:
+                return ''
+            if 25 <= util < 50:
+                return 'color: #B8860B' if vp < 50 else ''
+            if 50 <= util < 75:
+                return 'color: #CC7722' if vp < 75 else ''
+            if 75 <= util < 100:
+                return 'color: #A0522D' if vp < 97 else ''
+            if util >= 100:
+                return 'color: #2E7D32' if vp >= 100 else 'color: #C62828'
+            return ''
+
+        styler = styled_df.style
+
+        if 'Прогноз ВП, %' in styled_df.columns:
+            colors = []
+            for idx in styled_df.index:
+                vp = styled_df.at[idx, 'Прогноз ВП, %']
+                util = util_series.at[idx] if idx in util_series.index else None
+                colors.append(_color_forecast(vp, util))
+
+            styler = styler.apply(
+                lambda _: colors,
+                subset=['Прогноз ВП, %'],
+                axis=0
+            )
+
+        # Форматирование чисел
+        format_dict = {}
+        for c in ['Факт ВП, %', 'Прогноз ВП, %', 'План/Факт проекта,%', 'План/Факт на дату,%',
+                  '△План/Факт проекта, %', '△План/Факт на дату, %', 'Оплата факт/план средн., %']:
+            if c in styled_df.columns:
+                format_dict[c] = '{:.1f}'
+        for c in ['План проекта, шт.', 'Факт проекта, шт.', 'План на дату, шт.', 'Факт на дату, шт.',
+                  'Прогноз, шт.', 'Факт проекта_поручено, шт.', 'Факт проекта_не_поручено, шт.',
+                  'Отклонение от плана на сегодня, шт.', '△План/Факт проекта, шт', 'Ср. план на день для 100% плана']:
+            if c in styled_df.columns:
+                format_dict[c] = '{:.0f}'
+        for c in ['Оплата план средн., руб.', 'Оплата факт средн., руб.', 'Оплата поручено средн., руб.']:
+            if c in styled_df.columns:
+                format_dict[c] = '{:.2f}'
+
+        styler = styler.format(format_dict, na_rep='')
+
+        st.dataframe(styler, use_container_width=True, hide_index=True)
 
 
         # Удаляем лишние колонки перед выгрузкой
